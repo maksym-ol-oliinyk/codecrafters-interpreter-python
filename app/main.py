@@ -1,5 +1,7 @@
 import sys
+from enum import Enum
 
+TokenType = Enum("TokenType", ["LEFT_PAREN", "RIGHT_PAREN"])
 
 def main():
     # You can use print statements as follows for debugging, they'll be visible when running tests.
@@ -21,7 +23,10 @@ def main():
 
     if file_contents:
         for c in file_contents:
-            print(c);
+            if c == '(':
+                print("LEFT_PAREN ( null")
+            if c == ')':
+                print("RIGHT_PAREN ) null")
     else:
         print("EOF  null") # Placeholder, remove this line when implementing the scanner
 
