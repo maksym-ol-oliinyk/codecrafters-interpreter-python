@@ -41,7 +41,7 @@ def main():
             elif c == '*':
                 print("STAR * null")
             else:
-                print(f"[line 1] Error: Unexpected character: {c}")
+                #print(f"[line 1] Error: Unexpected character: {c}")
 
     print("EOF  null") # Placeholder, remove this line when implementing the scanner
 
