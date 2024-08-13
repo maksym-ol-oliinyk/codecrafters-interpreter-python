@@ -10,6 +10,7 @@ def main():
 
     command = sys.argv[1]
     filename = sys.argv[2]
+    errorDetected = False
 
     if command != "tokenize":
         print(f"Unknown command: {command}", file=sys.stderr)
@@ -42,9 +43,11 @@ def main():
                 print("STAR * null")
             else:
                 print(f"[line 1] Error: Unexpected character: {c}", file=sys.stderr)
+                errorDetected = True
 
     print("EOF  null") # Placeholder, remove this line when implementing the scanner
-    sys.exit(65)
+    if errorDetected:
+        sys.exit(65)
 
 if __name__ == "__main__":
     main()
