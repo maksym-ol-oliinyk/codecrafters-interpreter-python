@@ -19,7 +19,7 @@ def main():
         file_contents = file.read()
 
     if file_contents:
-        for c in file_contents:
+        for index, c in enumerate(file_contents):
             if c == '(':
                 print("LEFT_PAREN ( null")
             if c == ')':
@@ -40,6 +40,8 @@ def main():
                 print("SEMICOLON ; null")
             if c == '*':
                 print("STAR * null")
+            else:
+                print(f"[line {index}] Error: Unexpected character: {c}")
 
     print("EOF  null") # Placeholder, remove this line when implementing the scanner
 
