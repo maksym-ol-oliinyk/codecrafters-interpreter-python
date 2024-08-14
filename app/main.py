@@ -45,25 +45,25 @@ def main():
             elif c == '*':
                 print("STAR * null")
             elif c == '!':
-                if file_contents[currentIndex + 1] == '=':
+                if currentIndex < (len(file_contents) - 1) and file_contents[currentIndex + 1] == '=':
                     print("BANG_EQUAL != null")
                     currentIndex += 1
                 else:
                     print('BANG ! null')
             elif c == '=':
-                if file_contents[currentIndex + 1] == '=':
+                if currentIndex < (len(file_contents) - 1) and file_contents[currentIndex + 1] == '=':
                     print("EQUAL_EQUAL == null")
                     currentIndex += 1
                 else:
                     print('EQUAL = null')
             elif c == '<':
-                if file_contents[currentIndex + 1] == '=':
+                if currentIndex < (len(file_contents) - 1) and file_contents[currentIndex + 1] == '=':
                     print("LESS_EQUAL <= null")
                     currentIndex += 1
                 else:
                     print('LESS < null')
             elif c == '>':
-                if file_contents[currentIndex + 1] == '=':
+                if currentIndex < (len(file_contents) - 1) and file_contents[currentIndex + 1] == '=':
                     print("GREATER_EQUAL >= null")
                     currentIndex += 1
                 else:
