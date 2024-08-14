@@ -19,8 +19,11 @@ def main():
     with open(filename) as file:
         file_contents = file.read()
 
+    currentIndex = 0;
+
     if file_contents:
-        for c in file_contents:
+        while currentIndex < len(file_contents):
+            c = file_contents[currentIndex];
             if c == '(':
                 print("LEFT_PAREN ( null")
             elif c == ')':
@@ -41,9 +44,34 @@ def main():
                 print("SEMICOLON ; null")
             elif c == '*':
                 print("STAR * null")
+            elif c == '!':
+                if file_contents[currentIndex + 1] == '=':
+                    print("BANG_EQUAL != null")
+                    currentIndex += 1
+                else:
+                    print('BANG ! null')
+            elif c == '=':
+                if file_contents[currentIndex + 1] == '=':
+                    print("EQUAL_EQUAL == null")
+                    currentIndex += 1
+                else:
+                    print('EQUAL = null')
+            elif c == '<':
+                if file_contents[currentIndex + 1] == '=':
+                    print("LESS_EQUAL <= null")
+                    currentIndex += 1
+                else:
+                    print('LESS < null')
+            elif c == '>':
+                if file_contents[currentIndex + 1] == '=':
+                    print("GREATER_EQUAL >= null")
+                    currentIndex += 1
+                else:
+                    print('GRATER > null')
             else:
                 print(f"[line 1] Error: Unexpected character: {c}", file=sys.stderr)
                 errorDetected = True
+            currentIndex += 1;
 
     print("EOF  null") # Placeholder, remove this line when implementing the scanner
     if errorDetected:
