@@ -3,13 +3,13 @@ import sys
 EXIT_CODE_OK = 0
 EXIT_CODE_ERROR = 65
 
-def scanContents(file_contents):
+def scanContents(fileContents):
     exitCode = EXIT_CODE_OK
     currentIndex = 0;
 
-    if file_contents:
-        while currentIndex < len(file_contents):
-            c = file_contents[currentIndex];
+    if fileContents:
+        while currentIndex < len(fileContents):
+            c = fileContents[currentIndex];
             if c == '(':
                 print("LEFT_PAREN ( null")
             elif c == ')':
@@ -31,34 +31,29 @@ def scanContents(file_contents):
             elif c == '*':
                 print("STAR * null")
             elif c == '!':
-                if currentIndex < (len(file_contents) - 1) and file_contents[currentIndex + 1] == '=':
-                    print("BANG_EQUAL != null")
-                    currentIndex += 1
-                else:
-                    print('BANG ! null')
+                isMatching, currentIndex = isNextIndexMatching('=', currentIndex, fileContents)
+                print("BANG_EQUAL != null" if isMatching else "BANG ! null")
             elif c == '=':
-                if currentIndex < (len(file_contents) - 1) and file_contents[currentIndex + 1] == '=':
-                    print("EQUAL_EQUAL == null")
-                    currentIndex += 1
-                else:
-                    print('EQUAL = null')
+                isMatching, currentIndex = isNextIndexMatching('=', currentIndex, fileContents)
+                print("EQUAL_EQUAL == null" if isMatching else "EQUAL = null")
             elif c == '<':
-                if currentIndex < (len(file_contents) - 1) and file_contents[currentIndex + 1] == '=':
-                    print("LESS_EQUAL <= null")
-                    currentIndex += 1
-                else:
-                    print('LESS < null')
+                isMatching, currentIndex = isNextIndexMatching('=', currentIndex, fileContents)
+                print("LESS_EQUAL <= null" if isMatching else "LESS < null")
             elif c == '>':
-                if currentIndex < (len(file_contents) - 1) and file_contents[currentIndex + 1] == '=':
-                    print("GREATER_EQUAL >= null")
-                    currentIndex += 1
-                else:
-                    print('GRATER > null')
+                isMatching, currentIndex = isNextIndexMatching('=', currentIndex, fileContents)
+                print("GREATER_EQUAL >= null" if isMatching else "GREATER > null")
             else:
                 print(f"[line 1] Error: Unexpected character: {c}", file=sys.stderr)
                 exitCode = EXIT_CODE_ERROR
             currentIndex += 1
     return exitCode
+
+def isNextIndexMatching(char, currentIndex, fileContents):
+    isMatching = currentIndex < (len(fileContents) - 1) and fileContents[currentIndex + 1] == char;
+    if isMatching:
+        currentIndex += 1
+
+    return isMatching, currentIndex
 
 def main():
     # You can use print statements as follows for debugging, they'll be visible when running tests.
@@ -76,9 +71,9 @@ def main():
         exit(1)
 
     with open(filename) as file:
-        file_contents = file.read()
+        fileContents = file.read()
     
-    exitCode = scanContents(file_contents)
+    exitCode = scanContents(fileContents)
 
     print("EOF  null") # Placeholder, remove this line when implementing the scanner
     sys.exit(exitCode)
