@@ -30,6 +30,9 @@ def scanContents(fileContents):
                 print("SEMICOLON ; null")
             elif c == '*':
                 print("STAR * null")
+            elif c == '/':
+                isMatching, currentIndex = isNextIndexStartingComment(currentIndex, fileContents)
+                print("SLASH / null") if not isMatching else None
             elif c == '!':
                 isMatching, currentIndex = isNextIndexMatching('=', currentIndex, fileContents)
                 print("BANG_EQUAL != null" if isMatching else "BANG ! null")
@@ -54,6 +57,21 @@ def isNextIndexMatching(char, currentIndex, fileContents):
         currentIndex += 1
 
     return isMatching, currentIndex
+
+def isNextIndexStartingComment(currentIndex, fileContents):
+    isComment, currentIndex = isNextIndexMatching('/', currentIndex, fileContents)
+
+    if not isComment:
+        return False, currentIndex
+    
+    commentEnded = False;
+    while not commentEnded:
+        currentIndex += 1
+        nextCharacter = fileContents[currentIndex]
+        if (nextCharacter == '\n') or (currentIndex == len(fileContents) - 1):
+            commentEnded = True
+    
+    return True, currentIndex
 
 def main():
     # You can use print statements as follows for debugging, they'll be visible when running tests.
