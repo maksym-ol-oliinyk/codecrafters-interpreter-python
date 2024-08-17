@@ -51,7 +51,7 @@ def scanContents(fileContents):
             elif c == '\n':
                 currentLine += 1
             else:
-                print(f"[line 1] Error: Unexpected character: {c}", file=sys.stderr)
+                print(f"[line {currentLine}] Error: Unexpected character: {c}", file=sys.stderr)
                 exitCode = EXIT_CODE_ERROR
             currentIndex += 1
     return exitCode
