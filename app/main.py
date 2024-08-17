@@ -5,7 +5,8 @@ EXIT_CODE_ERROR = 65
 
 def scanContents(fileContents):
     exitCode = EXIT_CODE_OK
-    currentIndex = 0;
+    currentIndex = 0
+    currentLine = 1
 
     if fileContents:
         while currentIndex < len(fileContents):
@@ -31,7 +32,7 @@ def scanContents(fileContents):
             elif c == '*':
                 print("STAR * null")
             elif c == '/':
-                isMatching, currentIndex = isNextIndexStartingComment(currentIndex, fileContents)
+                isMatching, currentIndex, currentLine = isNextIndexStartingComment(currentIndex, currentLine, fileContents)
                 print("SLASH / null") if not isMatching else None
             elif c == '!':
                 isMatching, currentIndex = isNextIndexMatching('=', currentIndex, fileContents)
@@ -45,6 +46,10 @@ def scanContents(fileContents):
             elif c == '>':
                 isMatching, currentIndex = isNextIndexMatching('=', currentIndex, fileContents)
                 print("GREATER_EQUAL >= null" if isMatching else "GREATER > null")
+            elif c == ' ' or c == '\t' or c == '\r':
+                pass
+            elif c == '\n':
+                currentLine += 1
             else:
                 print(f"[line 1] Error: Unexpected character: {c}", file=sys.stderr)
                 exitCode = EXIT_CODE_ERROR
@@ -58,20 +63,23 @@ def isNextIndexMatching(char, currentIndex, fileContents):
 
     return isMatching, currentIndex
 
-def isNextIndexStartingComment(currentIndex, fileContents):
+def isNextIndexStartingComment(currentIndex, currentLine, fileContents):
     isComment, currentIndex = isNextIndexMatching('/', currentIndex, fileContents)
 
     if not isComment:
-        return False, currentIndex
+        return False, currentIndex, currentLine
     
     commentEnded = False;
     while not commentEnded:
         currentIndex += 1
         nextCharacter = fileContents[currentIndex]
-        if (nextCharacter == '\n') or (currentIndex == len(fileContents) - 1):
+        if nextCharacter == '\n':
+            commentEnded = True
+            currentLine += 1
+        if currentIndex == (len(fileContents) - 1):
             commentEnded = True
     
-    return True, currentIndex
+    return True, currentIndex, currentLine
 
 def main():
     # You can use print statements as follows for debugging, they'll be visible when running tests.
