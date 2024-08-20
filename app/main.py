@@ -31,6 +31,13 @@ def scanContents(fileContents):
                 print("SEMICOLON ; null")
             elif c == '*':
                 print("STAR * null")
+            elif c == '"':
+                str, currentIndex, isErrorDetected = processString(currentIndex, fileContents)
+                if isErrorDetected:
+                    print(f"[line {currentLine}] Error: Unterminated string.", file=sys.stderr)
+                    exitCode = EXIT_CODE_ERROR
+                else:
+                    print(f'STRING "{str}" {str}')
             elif c == '/':
                 isMatching, currentIndex, currentLine = isNextIndexStartingComment(currentIndex, currentLine, fileContents)
                 print("SLASH / null") if not isMatching else None
@@ -55,6 +62,30 @@ def scanContents(fileContents):
                 exitCode = EXIT_CODE_ERROR
             currentIndex += 1
     return exitCode
+
+def processString(currentIndex, fileContents):
+    c = ""
+    str = ""
+    currentIndex += 1
+    isStringReady = False
+    isErrorDetected = False
+    while not isStringReady:
+        c = fileContents[currentIndex]
+        if not c == '"':
+            str += c
+        else:
+            isStringReady = True
+            currentIndex -= 1 #TODO: workaround, refactor all
+
+        if currentIndex == len(fileContents) - 1:
+            if not isStringReady:
+                isStringReady = True
+                isErrorDetected = True
+        else:
+            currentIndex += 1
+
+
+    return str, currentIndex, isErrorDetected
 
 def isNextIndexMatching(char, currentIndex, fileContents):
     isMatching = currentIndex < (len(fileContents) - 1) and fileContents[currentIndex + 1] == char;
