@@ -1,116 +1,120 @@
 import sys
 
-EXIT_CODE_OK = 0
-EXIT_CODE_ERROR = 65
+class Scanner:
+    EXIT_CODE_OK = 0
+    EXIT_CODE_ERROR = 65
 
-def scanContents(fileContents):
-    exitCode = EXIT_CODE_OK
-    currentIndex = 0
-    currentLine = 1
+    def __init__(self, fileContents):
+        self.fileContents = fileContents
+        self.currentIndex = 0
+        self.currentLine = 1
 
-    if fileContents:
-        while currentIndex < len(fileContents):
-            c = fileContents[currentIndex];
-            if c == '(':
-                print("LEFT_PAREN ( null")
-            elif c == ')':
-                print("RIGHT_PAREN ) null")
-            elif c == '{':
-                print("LEFT_BRACE { null")
-            elif c == '}':
-                print("RIGHT_BRACE } null")
-            elif c == ',':
-                print("COMMA , null")
-            elif c == '.':
-                print("DOT . null")
-            elif c == '-':
-                print("MINUS - null")
-            elif c == '+':
-                print("PLUS + null")
-            elif c == ';':
-                print("SEMICOLON ; null")
-            elif c == '*':
-                print("STAR * null")
-            elif c == '"':
-                str, currentIndex, isErrorDetected = processString(currentIndex, fileContents)
-                if isErrorDetected:
-                    print(f"[line {currentLine}] Error: Unterminated string.", file=sys.stderr)
-                    exitCode = EXIT_CODE_ERROR
+    def scanContents(self):
+        exitCode = self.EXIT_CODE_OK
+
+        if self.fileContents:
+            while self.currentIndex < len(self.fileContents):
+                c = self.fileContents[self.currentIndex];
+                if c == '(':
+                    print("LEFT_PAREN ( null")
+                elif c == ')':
+                    print("RIGHT_PAREN ) null")
+                elif c == '{':
+                    print("LEFT_BRACE { null")
+                elif c == '}':
+                    print("RIGHT_BRACE } null")
+                elif c == ',':
+                    print("COMMA , null")
+                elif c == '.':
+                    print("DOT . null")
+                elif c == '-':
+                    print("MINUS - null")
+                elif c == '+':
+                    print("PLUS + null")
+                elif c == ';':
+                    print("SEMICOLON ; null")
+                elif c == '*':
+                    print("STAR * null")
+                elif c == '"':
+                    str, isErrorDetected = self.processString()
+                    if isErrorDetected:
+                        print(f"[line {self.currentLine}] Error: Unterminated string.", file=sys.stderr)
+                        exitCode = Scanner.EXIT_CODE_ERROR
+                    else:
+                        print(f'STRING "{str}" {str}')
+                elif c == '/':
+                    isMatching = self.isNextIndexStartingComment()
+                    print("SLASH / null") if not isMatching else None
+                elif c == '!':
+                    isMatching = self.isNextIndexMatching('=')
+                    print("BANG_EQUAL != null" if isMatching else "BANG ! null")
+                elif c == '=':
+                    isMatching = self.isNextIndexMatching('=')
+                    print("EQUAL_EQUAL == null" if isMatching else "EQUAL = null")
+                elif c == '<':
+                    isMatching = self.isNextIndexMatching('=')
+                    print("LESS_EQUAL <= null" if isMatching else "LESS < null")
+                elif c == '>':
+                    isMatching = self.isNextIndexMatching('=')
+                    print("GREATER_EQUAL >= null" if isMatching else "GREATER > null")
+                elif c == ' ' or c == '\t' or c == '\r':
+                    pass
+                elif c == '\n':
+                    self.currentLine += 1
                 else:
-                    print(f'STRING "{str}" {str}')
-            elif c == '/':
-                isMatching, currentIndex, currentLine = isNextIndexStartingComment(currentIndex, currentLine, fileContents)
-                print("SLASH / null") if not isMatching else None
-            elif c == '!':
-                isMatching, currentIndex = isNextIndexMatching('=', currentIndex, fileContents)
-                print("BANG_EQUAL != null" if isMatching else "BANG ! null")
-            elif c == '=':
-                isMatching, currentIndex = isNextIndexMatching('=', currentIndex, fileContents)
-                print("EQUAL_EQUAL == null" if isMatching else "EQUAL = null")
-            elif c == '<':
-                isMatching, currentIndex = isNextIndexMatching('=', currentIndex, fileContents)
-                print("LESS_EQUAL <= null" if isMatching else "LESS < null")
-            elif c == '>':
-                isMatching, currentIndex = isNextIndexMatching('=', currentIndex, fileContents)
-                print("GREATER_EQUAL >= null" if isMatching else "GREATER > null")
-            elif c == ' ' or c == '\t' or c == '\r':
-                pass
-            elif c == '\n':
-                currentLine += 1
+                    print(f"[line {self.currentLine}] Error: Unexpected character: {c}", file=sys.stderr)
+                    exitCode = Scanner.EXIT_CODE_ERROR
+                self.currentIndex += 1
+        return exitCode
+
+    def processString(self):
+        c = ""
+        str = ""
+        self.currentIndex += 1
+        isStringReady = False
+        isErrorDetected = False
+        while not isStringReady:
+            c = self.fileContents[self.currentIndex]
+            if not c == '"':
+                str += c
             else:
-                print(f"[line {currentLine}] Error: Unexpected character: {c}", file=sys.stderr)
-                exitCode = EXIT_CODE_ERROR
-            currentIndex += 1
-    return exitCode
-
-def processString(currentIndex, fileContents):
-    c = ""
-    str = ""
-    currentIndex += 1
-    isStringReady = False
-    isErrorDetected = False
-    while not isStringReady:
-        c = fileContents[currentIndex]
-        if not c == '"':
-            str += c
-        else:
-            isStringReady = True
-            currentIndex -= 1 #TODO: workaround, refactor all
-
-        if currentIndex == len(fileContents) - 1:
-            if not isStringReady:
                 isStringReady = True
-                isErrorDetected = True
-        else:
-            currentIndex += 1
+                self.currentIndex -= 1 #TODO: workaround, refactor all
+
+            if self.currentIndex == len(self.fileContents) - 1:
+                if not isStringReady:
+                    isStringReady = True
+                    isErrorDetected = True
+            else:
+                self.currentIndex += 1
 
 
-    return str, currentIndex, isErrorDetected
+        return str, isErrorDetected
 
-def isNextIndexMatching(char, currentIndex, fileContents):
-    isMatching = currentIndex < (len(fileContents) - 1) and fileContents[currentIndex + 1] == char;
-    if isMatching:
-        currentIndex += 1
+    def isNextIndexMatching(self, char):
+        isMatching = self.currentIndex < (len(self.fileContents) - 1) and self.fileContents[self.currentIndex + 1] == char;
+        if isMatching:
+            self.currentIndex += 1
 
-    return isMatching, currentIndex
+        return isMatching
 
-def isNextIndexStartingComment(currentIndex, currentLine, fileContents):
-    isComment, currentIndex = isNextIndexMatching('/', currentIndex, fileContents)
+    def isNextIndexStartingComment(self):
+        isComment = self.isNextIndexMatching('/')
 
-    if not isComment:
-        return False, currentIndex, currentLine
+        if not isComment:
+            return False
     
-    commentEnded = False;
-    while not commentEnded:
-        currentIndex += 1
-        nextCharacter = fileContents[currentIndex]
-        if nextCharacter == '\n':
-            commentEnded = True
-            currentLine += 1
-        if currentIndex == (len(fileContents) - 1):
-            commentEnded = True
+        commentEnded = False;
+        while not commentEnded:
+            self.currentIndex += 1
+            nextCharacter = self.fileContents[self.currentIndex]
+            if nextCharacter == '\n':
+                commentEnded = True
+                self.currentLine += 1
+            if self.currentIndex == (len(self.fileContents) - 1):
+                commentEnded = True
     
-    return True, currentIndex, currentLine
+        return True
 
 def main():
     # You can use print statements as follows for debugging, they'll be visible when running tests.
@@ -130,7 +134,8 @@ def main():
     with open(filename) as file:
         fileContents = file.read()
     
-    exitCode = scanContents(fileContents)
+    scanner = Scanner(fileContents)
+    exitCode = scanner.scanContents()
 
     print("EOF  null") # Placeholder, remove this line when implementing the scanner
     sys.exit(exitCode)
