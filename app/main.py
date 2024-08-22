@@ -35,6 +35,10 @@ class Scanner:
                     print("SEMICOLON ; null")
                 elif c == '*':
                     print("STAR * null")
+                elif c.isdigit():
+                    number = self.processNumber()
+                    numberFormatted = number + ".0" if not "." in number else number
+                    print(f'NUMBER {number} {numberFormatted}')
                 elif c == '"':
                     str, isErrorDetected = self.processString()
                     if isErrorDetected:
@@ -66,9 +70,37 @@ class Scanner:
                     exitCode = Scanner.EXIT_CODE_ERROR
                 self.currentIndex += 1
         return exitCode
+    
+    def processNumber(self):
+        result = ""
+        isNumberReady = False
+        isFloat = False
+        while not isNumberReady:
+            c = self.fileContents[self.currentIndex]
+            if c.isdigit():
+                result += c
+            elif c == "." and not isFloat:
+                result += c
+                isFloat = True
+            else:
+                isNumberReady = True
+                self.currentIndex -= 1
+
+            if not isNumberReady:
+                if self.currentIndex == len(self.fileContents) - 1:
+                    isNumberReady = True
+                else:
+                    self.currentIndex += 1
+
+
+        if isFloat and result[len(result) - 1] == ".":
+            result = result[0:len(result) - 1]
+            self.currentIndex -= 1
+
+        return result
+
 
     def processString(self):
-        c = ""
         str = ""
         self.currentIndex += 1
         isStringReady = False
@@ -79,7 +111,7 @@ class Scanner:
                 str += c
             else:
                 isStringReady = True
-                self.currentIndex -= 1 #TODO: workaround, refactor all
+                self.currentIndex -= 1 
 
             if self.currentIndex == len(self.fileContents) - 1:
                 if not isStringReady:
