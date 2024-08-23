@@ -35,9 +35,12 @@ class Scanner:
                     print("SEMICOLON ; null")
                 elif c == '*':
                     print("STAR * null")
+                elif c.isalpha() or c == '_':
+                    identifier = self.processIdentifier()
+                    print(f"IDENTIFIER {identifier} null")
                 elif c.isdigit():
                     number = self.processNumber()
-                    numberFormatted = number + ".0" if not "." in number else number
+                    numberFormatted = "{:.1f}".format(float(number)) if float(number) == int(float(number)) else number
                     print(f'NUMBER {number} {numberFormatted}')
                 elif c == '"':
                     str, isErrorDetected = self.processString()
@@ -70,6 +73,26 @@ class Scanner:
                     exitCode = Scanner.EXIT_CODE_ERROR
                 self.currentIndex += 1
         return exitCode
+    
+    def processIdentifier(self):
+        result = ""
+        isIdentifierReady = False
+
+        while not isIdentifierReady:
+            c = self.fileContents[self.currentIndex]
+            if not c.isspace() and c not in "()[]{}.,":
+                result += c
+            else:
+                isIdentifierReady = True
+                self.currentIndex -= 1
+            
+            if not isIdentifierReady:
+                if self.currentIndex == len(self.fileContents) - 1:
+                    isIdentifierReady = True
+                else:
+                    self.currentIndex += 1
+        
+        return result
     
     def processNumber(self):
         result = ""
