@@ -4,6 +4,25 @@ class Scanner:
     EXIT_CODE_OK = 0
     EXIT_CODE_ERROR = 65
 
+    RESERVED_WORDS = {
+        "and" : "AND",
+        "class" : "CLASS",
+        "else" : "ELSE",
+        "false" : "FALSE",
+        "for" : "FOR",
+        "fun" : "FUN",
+        "if" : "IF",
+        "nil" : "NIL",
+        "or" : "OR", 
+        "print" : "PRINT",
+        "return" : "RETURN",
+        "super" : "SUPER",
+        "this" : "THIS",
+        "true" : "TRUE",
+        "var" : "VAR", 
+        "while" : "WHILE"
+    }
+
     def __init__(self, fileContents):
         self.fileContents = fileContents
         self.currentIndex = 0
@@ -36,8 +55,11 @@ class Scanner:
                 elif c == '*':
                     print("STAR * null")
                 elif c.isalpha() or c == '_':
-                    identifier = self.processIdentifier()
-                    print(f"IDENTIFIER {identifier} null")
+                    word = self.processWord()
+                    if word in Scanner.RESERVED_WORDS:
+                        print(f"{Scanner.RESERVED_WORDS[word]} {word} null")
+                    else:
+                        print(f"IDENTIFIER {word} null")
                 elif c.isdigit():
                     number = self.processNumber()
                     numberFormatted = "{:.1f}".format(float(number)) if float(number) == int(float(number)) else number
@@ -72,23 +94,23 @@ class Scanner:
                     print(f"[line {self.currentLine}] Error: Unexpected character: {c}", file=sys.stderr)
                     exitCode = Scanner.EXIT_CODE_ERROR
                 self.currentIndex += 1
-        return exitCode
-    
-    def processIdentifier(self):
-        result = ""
-        isIdentifierReady = False
+        return exitCode        
 
-        while not isIdentifierReady:
+    def processWord(self):
+        result = ""
+        isWordReady = False
+
+        while not isWordReady:
             c = self.fileContents[self.currentIndex]
             if not c.isspace() and c not in "()[]{}.,":
                 result += c
             else:
-                isIdentifierReady = True
+                isWordReady = True
                 self.currentIndex -= 1
             
-            if not isIdentifierReady:
+            if not isWordReady:
                 if self.currentIndex == len(self.fileContents) - 1:
-                    isIdentifierReady = True
+                    isWordReady = True
                 else:
                     self.currentIndex += 1
         
