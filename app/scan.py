@@ -65,7 +65,7 @@ class Scanner:
                         result.append(f"IDENTIFIER {word} null")
                 elif c.isdigit():
                     number = self.processNumber()
-                    numberFormatted = "{:.1f}".format(float(number))
+                    numberFormatted = "{:.1f}".format(float(number)) if float(number) == int(float(number)) else number
                     result.append(f'NUMBER {number} {numberFormatted}')
                 elif c == '"':
                     str, isErrorDetected = self.processString()
