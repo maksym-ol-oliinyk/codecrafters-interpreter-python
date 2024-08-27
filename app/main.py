@@ -3,7 +3,25 @@ import sys
 from app import scan
 
 def evaluate(token):
-    print(token.split(" ")[1])
+    #TODO refactor and understand why int formatting does not work
+    arr = token.split(" ")
+    tokenType = arr[0]
+
+    if(tokenType == 'NUMBER'):
+        print(arr[1])
+    elif(tokenType == 'STRING'):
+        #TODO optimize it
+        if len(arr) == 3:
+            print(arr[2])
+        if len(arr) == 5:
+            print(arr[3], end=" ")
+            print(arr[4])
+        if len(arr) == 7:
+            print(arr[4], end=" ")
+            print(arr[5], end=" ")
+            print(arr[6])
+    else:
+        print(arr[1])
 
 def main():
     # You can use print statements as follows for debugging, they'll be visible when running tests.
