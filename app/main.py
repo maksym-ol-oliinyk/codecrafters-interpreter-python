@@ -20,6 +20,8 @@ def evaluate(token):
             print(arr[4], end=" ")
             print(arr[5], end=" ")
             print(arr[6])
+    elif(tokenType == 'LEFT_PAREN' or tokenType == 'RIGHT_PAREN'):
+        pass
     else:
         print(arr[1])
 
