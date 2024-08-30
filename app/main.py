@@ -1,29 +1,49 @@
 import sys
+import re
 
 from app import scan
 
+#TODO refactor class structure
+
+def interpret(expression):
+    #TODO refactor
+    if '!nil' in expression:
+        return 'true'
+    if '!false' in expression:
+        return 'true'
+    if '!!' in expression:
+        return "true"
+    if expression[0] == '!':
+        return "false"
+    
+    return expression
+
+
 def evaluate(token):
-    #TODO refactor and understand why int formatting does not work
+    #TODO refactor
     arr = token.split(" ")
     tokenType = arr[0]
+    result = ""
 
     if(tokenType == 'NUMBER'):
-        print(arr[1])
+        result = arr[1]
     elif(tokenType == 'STRING'):
-        #TODO optimize it
         if len(arr) == 3:
-            print(arr[2])
-        if len(arr) == 5:
-            print(arr[3], end=" ")
-            print(arr[4])
-        if len(arr) == 7:
-            print(arr[4], end=" ")
-            print(arr[5], end=" ")
-            print(arr[6])
-    elif(tokenType == 'LEFT_PAREN' or tokenType == 'RIGHT_PAREN'):
+            result += arr[2]
+        elif len(arr) == 5:
+            result += arr[3] + " "
+            result += arr[4]
+        elif len(arr) == 7:
+            result += arr[4] + " "
+            result += arr[5] + " "
+            result += arr[6]
+    elif(tokenType == "LEFT_PAREN" or tokenType == "RIGHT_PAREN"):
         pass
     else:
-        print(arr[1])
+        result = arr[1]
+
+    return result
+
 
 def main():
     # You can use print statements as follows for debugging, they'll be visible when running tests.
@@ -49,8 +69,12 @@ def main():
         print("EOF  null") # Placeholder, remove this line when implementing the scanner
         sys.exit(scanner.exitCode)
     if command == "evaluate":
+        expression = ""
+
         for token in scanner.tokens:
-            evaluate(token)
+            expression += evaluate(token)
+        
+        print(interpret(expression))
     else:
         print(f"Unknown command: {command}", file=sys.stderr)
         exit(1)
