@@ -15,8 +15,16 @@ def interpret(expression):
         return "true"
     if expression[0] == '!':
         return "false"
+
+    #TODO i do not like this
+    try:
+        evaluated = eval(expression)
+        if evaluated == int(evaluated):
+            return int(evaluated)
+    except Exception as e:
+        return expression.replace("(", "").replace(")", "")
     
-    return expression
+    return evaluated
 
 
 def evaluate(token):
@@ -38,7 +46,7 @@ def evaluate(token):
             result += arr[5] + " "
             result += arr[6]
     elif(tokenType == "LEFT_PAREN" or tokenType == "RIGHT_PAREN"):
-        pass
+        result = arr[1]
     else:
         result = arr[1]
 
