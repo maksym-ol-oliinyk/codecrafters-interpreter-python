@@ -22,7 +22,7 @@ def interpret(expression):
         if evaluated == int(evaluated):
             return int(evaluated)
     except Exception as e:
-        return expression.replace("(", "").replace(")", "")
+        return expression.replace("(", "").replace(")", "").replace("+", "")
     
     return evaluated
 
