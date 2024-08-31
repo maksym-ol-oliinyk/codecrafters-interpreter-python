@@ -20,7 +20,12 @@ def interpret(expression):
     try:
         evaluated = eval(expression)
         if evaluated == int(evaluated):
-            return int(evaluated)
+            if isinstance(evaluated, bool) and evaluated:
+                return "true"
+            elif isinstance(evaluated, bool) and not evaluated:
+                return "false"
+            else:
+                return int(evaluated)
     except Exception as e:
         return expression.replace("(", "").replace(")", "").replace("+", "")
     
