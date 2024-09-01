@@ -54,6 +54,14 @@ class Interpreter:
                 else:
                     return int(evaluated)
         except Exception as e:
+            
+            #TODO refactor!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+            #!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+            #!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+            #!!!!!!!!!!!!!!!!!!!!!!
+            #!!!!!!!!!!!!!!!!!
+            #!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+            
             return expression.replace("(", "").replace(")", "").replace("+", "").replace('"', '')
     
         return evaluated
