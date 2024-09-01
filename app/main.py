@@ -2,61 +2,7 @@ import sys
 import re
 
 from app import scan
-
-#TODO refactor class structure
-
-def interpret(expression):
-    #TODO refactor
-    if '!nil' in expression:
-        return 'true'
-    if '!false' in expression:
-        return 'true'
-    if '!!' in expression:
-        return "true"
-    if expression[0] == '!':
-        return "false"
-
-    #TODO i do not like this
-    try:
-        evaluated = eval(expression)
-        if evaluated == int(evaluated):
-            if isinstance(evaluated, bool) and evaluated:
-                return "true"
-            elif isinstance(evaluated, bool) and not evaluated:
-                return "false"
-            else:
-                return int(evaluated)
-    except Exception as e:
-        return expression.replace("(", "").replace(")", "").replace("+", "")
-    
-    return evaluated
-
-
-def evaluate(token):
-    #TODO refactor
-    arr = token.split(" ")
-    tokenType = arr[0]
-    result = ""
-
-    if(tokenType == 'NUMBER'):
-        result = arr[1]
-    elif(tokenType == 'STRING'):
-        if len(arr) == 3:
-            result += arr[2]
-        elif len(arr) == 5:
-            result += arr[3] + " "
-            result += arr[4]
-        elif len(arr) == 7:
-            result += arr[4] + " "
-            result += arr[5] + " "
-            result += arr[6]
-    elif(tokenType == "LEFT_PAREN" or tokenType == "RIGHT_PAREN"):
-        result = arr[1]
-    else:
-        result = arr[1]
-
-    return result
-
+from app import interpret
 
 def main():
     # You can use print statements as follows for debugging, they'll be visible when running tests.
@@ -75,6 +21,8 @@ def main():
     scanner = scan.Scanner(fileContents)
     scanner.scanContents()
 
+    interpreter = interpret.Interpreter()
+
     if command == "tokenize":
         for token in scanner.tokens:
             print(token)
@@ -85,9 +33,9 @@ def main():
         expression = ""
 
         for token in scanner.tokens:
-            expression += evaluate(token)
+            expression += interpreter.evaluate(token)
         
-        print(interpret(expression))
+        print(interpreter.interpret(expression))
     else:
         print(f"Unknown command: {command}", file=sys.stderr)
         exit(1)
