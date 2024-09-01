@@ -19,14 +19,14 @@ class Interpreter:
             #!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
 
             if len(arr) == 3:
-                result += arr[2]
+                result += arr[1]
             elif len(arr) == 5:
-                result += arr[3] + " "
-                result += arr[4]
+                result += arr[1] + " "
+                result += arr[2]
             elif len(arr) == 7:
-                result += arr[4] + " "
-                result += arr[5] + " "
-                result += arr[6]
+                result += arr[1] + " "
+                result += arr[2] + " "
+                result += arr[3]
         elif(tokenType == "LEFT_PAREN" or tokenType == "RIGHT_PAREN"):
             result = arr[1]
         else:
@@ -54,6 +54,6 @@ class Interpreter:
                 else:
                     return int(evaluated)
         except Exception as e:
-            return expression.replace("(", "").replace(")", "").replace("+", "")
+            return expression.replace("(", "").replace(")", "").replace("+", "").replace('"', '')
     
         return evaluated
