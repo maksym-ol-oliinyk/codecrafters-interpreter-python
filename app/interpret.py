@@ -1,6 +1,16 @@
 import sys
 
+#TODO error codes all in one file!!!!!
+#!!!!!!!!!!!!!!!!!!!
+#!!!!!!!!!!!!!!!!!!!!!
+#!!!!!!!!!!!!!!!!!!
+
 class Interpreter:
+    EXIT_CODE_OK = 0
+    EXIT_CODE_RUNTIME_ERROR = 70
+
+    def __init__(self):
+        self.exitCode = Interpreter.EXIT_CODE_OK
 
     def evaluate(self, token):
         arr = token.split(" ")
@@ -62,6 +72,11 @@ class Interpreter:
             #!!!!!!!!!!!!!!!!!
             #!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
             
+            if expression[0] == "-":
+                self.exitCode = Interpreter.EXIT_CODE_RUNTIME_ERROR
+                print("Operand must be a number.", file=sys.stderr)
+                return None
+            
             return expression.replace("(", "").replace(")", "").replace("+", "").replace('"', '')
-    
+        
         return evaluated

@@ -35,7 +35,10 @@ def main():
         for token in scanner.tokens:
             expression += interpreter.evaluate(token)
         
-        print(interpreter.interpret(expression))
+        interpreted = interpreter.interpret(expression)
+
+        print(interpreted) if not interpreted == None else None
+        sys.exit(interpreter.exitCode)
     else:
         print(f"Unknown command: {command}", file=sys.stderr)
         exit(1)
