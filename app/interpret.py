@@ -1,4 +1,5 @@
 import sys
+import re
 
 #TODO error codes all in one file!!!!!
 #!!!!!!!!!!!!!!!!!!!
@@ -71,12 +72,16 @@ class Interpreter:
             #!!!!!!!!!!!!!!!!!!!!!!
             #!!!!!!!!!!!!!!!!!
             #!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+
+            expression = expression.replace("(", "").replace(")", "").replace("+", "").replace('"', '')
+
+            pattern = r'^[^\s/*\-+]+[\/*\-\+][^\s/*\-+]+$' #strings like "world*5"
             
-            if expression[0] == "-":
+            if re.fullmatch(pattern, expression) or expression[0] == "-":
                 self.exitCode = Interpreter.EXIT_CODE_RUNTIME_ERROR
                 print("Operand must be a number.", file=sys.stderr)
                 return None
             
-            return expression.replace("(", "").replace(")", "").replace("+", "").replace('"', '')
+            return expression
         
         return evaluated
