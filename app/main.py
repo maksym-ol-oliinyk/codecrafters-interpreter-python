@@ -18,6 +18,11 @@ def main():
     with open(filename) as file:
         fileContents = file.read()
 
+    #fileContents = '"bar" * 51'
+    #fileContents = '"bar" + "51"'
+    #command = "evaluate"
+    #print("fileContents: " + fileContents) 
+
     scanner = scan.Scanner(fileContents)
     scanner.scanContents()
 

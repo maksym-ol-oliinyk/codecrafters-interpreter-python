@@ -54,6 +54,12 @@ class Interpreter:
             return "true"
         if expression[0] == '!':
             return "false"
+        
+        #evaluated = ""
+        #try:
+            #evaluated = eval(expression)
+        #except Exception as e:
+            #evaluated = expression
 
         try:
             evaluated = eval(expression)
@@ -73,15 +79,37 @@ class Interpreter:
             #!!!!!!!!!!!!!!!!!
             #!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
 
-            expression = expression.replace("(", "").replace(")", "").replace("+", "").replace('"', '')
+            #print(expression)
 
-            pattern = r'^[^\s/*\-+]+[\/*\-\+][^\s/*\-+]+$' #strings like "world*5"
-            
-            if re.fullmatch(pattern, expression) or expression[0] == "-":
+            #expression = expression.replace("(", "").replace(")", "")
+
+            #print("expr: " + expression)
+
+            if self.isNotValidMathOperation(expression) or expression[0] == "-":
                 self.exitCode = Interpreter.EXIT_CODE_RUNTIME_ERROR
                 print("Operand must be a number.", file=sys.stderr)
                 return None
             
-            return expression
+            return expression.replace("+", "").replace('"', "").replace("(", "").replace(")", "")
         
         return evaluated
+    
+    #TODO too many return statements, refactor
+
+    def isNotValidMathOperation(self, expression):
+        if not re.search("[+-/*]", expression):
+            return False
+
+        operands = re.split("[-/*]", expression)
+        if len(operands) > 1:
+            return True
+        
+        operandsPlus = re.split("[+]", expression)
+
+        for operand in operandsPlus:
+            if operand.isdigit():
+                return True
+            if operand == 'true' or operand == 'false' or operand == 'nil':
+                return True
+        
+        return False
