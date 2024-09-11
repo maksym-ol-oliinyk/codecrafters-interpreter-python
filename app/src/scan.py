@@ -1,8 +1,7 @@
 import sys
+from app.src.util import util
 
 class Scanner:
-    EXIT_CODE_OK = 0
-    EXIT_CODE_ERROR = 65
 
     RESERVED_WORDS = {
         "and" : "AND",
@@ -28,10 +27,10 @@ class Scanner:
         self.currentIndex = 0
         self.currentLine = 1
         self.tokens = []
-        self.exitCode = Scanner.EXIT_CODE_OK
+        self.exitCode = util.ErrorCodeUtil.EXIT_CODE_OK
 
     def scanContents(self):
-        exitCode = self.EXIT_CODE_OK
+        exitCode = util.ErrorCodeUtil.EXIT_CODE_OK
         result = []
 
         if self.fileContents:
@@ -71,7 +70,7 @@ class Scanner:
                     str, isErrorDetected = self.processString()
                     if isErrorDetected:
                         print(f"[line {self.currentLine}] Error: Unterminated string.", file=sys.stderr)
-                        exitCode = Scanner.EXIT_CODE_ERROR
+                        exitCode = util.ErrorCodeUtil.EXIT_CODE_ERROR
                     else:
                         result.append(f'STRING "{str}" {str}')
                 elif c == '/':
@@ -95,7 +94,7 @@ class Scanner:
                     self.currentLine += 1
                 else:
                     print(f"[line {self.currentLine}] Error: Unexpected character: {c}", file=sys.stderr)
-                    exitCode = Scanner.EXIT_CODE_ERROR
+                    exitCode = util.ErrorCodeUtil.EXIT_CODE_ERROR
                 self.currentIndex += 1
 
         

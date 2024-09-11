@@ -1,11 +1,9 @@
 import sys
-import re
 
-from app import scan
-from app import interpret
+from app.src import scan
+from app.src import interpret
 
 def main():
-    # You can use print statements as follows for debugging, they'll be visible when running tests.
     print("Logs from your program will appear here!", file=sys.stderr)
 
     if len(sys.argv) < 3:
@@ -17,11 +15,6 @@ def main():
 
     with open(filename) as file:
         fileContents = file.read()
-
-    #fileContents = '"bar" * 51'
-    #fileContents = '"bar" + "51"'
-    #command = "evaluate"
-    #print("fileContents: " + fileContents) 
 
     scanner = scan.Scanner(fileContents)
     scanner.scanContents()

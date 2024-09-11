@@ -1,17 +1,11 @@
 import sys
 import re
-
-#TODO error codes all in one file!!!!!
-#!!!!!!!!!!!!!!!!!!!
-#!!!!!!!!!!!!!!!!!!!!!
-#!!!!!!!!!!!!!!!!!!
+from app.src.util import util
 
 class Interpreter:
-    EXIT_CODE_OK = 0
-    EXIT_CODE_RUNTIME_ERROR = 70
 
     def __init__(self):
-        self.exitCode = Interpreter.EXIT_CODE_OK
+        self.exitCode = util.ErrorCodeUtil.EXIT_CODE_OK
 
     def evaluate(self, token):
         arr = token.split(" ")
@@ -54,12 +48,6 @@ class Interpreter:
             return "true"
         if expression[0] == '!':
             return "false"
-        
-        #evaluated = ""
-        #try:
-            #evaluated = eval(expression)
-        #except Exception as e:
-            #evaluated = expression
 
         try:
             evaluated = eval(expression)
@@ -71,22 +59,8 @@ class Interpreter:
                 else:
                     return int(evaluated)
         except Exception as e:
-            
-            #TODO refactor!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
-            #!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
-            #!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
-            #!!!!!!!!!!!!!!!!!!!!!!
-            #!!!!!!!!!!!!!!!!!
-            #!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
-
-            #print(expression)
-
-            #expression = expression.replace("(", "").replace(")", "")
-
-            #print("expr: " + expression)
-
-            if self.isNotValidMathOperation(expression) or expression[0] == "-":
-                self.exitCode = Interpreter.EXIT_CODE_RUNTIME_ERROR
+            if not self.isValidMathOperation(expression) or not self.isValidCompare(expression) or expression[0] == "-":
+                self.exitCode = util.ErrorCodeUtil.EXIT_CODE_RUNTIME_ERROR
                 print("Operand must be a number.", file=sys.stderr)
                 return None
             
@@ -94,22 +68,25 @@ class Interpreter:
         
         return evaluated
     
-    #TODO too many return statements, refactor
-
-    def isNotValidMathOperation(self, expression):
-        if not re.search("[+-/*]", expression):
+    def isValidCompare(self, expression):
+        operands = re.split("[<>]", expression)
+        if len(operands) > 1:
             return False
+        
+        return True
+
+    def isValidMathOperation(self, expression):
+        if not re.search("[+-/*]", expression):
+            return True
 
         operands = re.split("[-/*]", expression)
         if len(operands) > 1:
-            return True
+            return False
         
         operandsPlus = re.split("[+]", expression)
 
         for operand in operandsPlus:
-            if operand.isdigit():
-                return True
-            if operand == 'true' or operand == 'false' or operand == 'nil':
-                return True
+            if operand.isdigit() or operand == 'true' or operand == 'false' or operand == 'nil':
+                return False
         
-        return False
+        return True
