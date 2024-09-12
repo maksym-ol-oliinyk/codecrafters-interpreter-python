@@ -1,5 +1,3 @@
-import sys
-
 class ErrorCodeUtil:
     EXIT_CODE_OK = 0
     EXIT_CODE_ERROR = 65

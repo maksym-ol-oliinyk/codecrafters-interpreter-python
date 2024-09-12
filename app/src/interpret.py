@@ -15,23 +15,13 @@ class Interpreter:
         if(tokenType == 'NUMBER'):
             result = arr[1]
         elif(tokenType == 'STRING'):
-
-            #TODO refactor!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
-            #!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
-            #!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
-            #!!!!!!!!!!!!!!!!!!!!!!
-            #!!!!!!!!!!!!!!!!!
-            #!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
-
-            if len(arr) == 3:
-                result += arr[1]
-            elif len(arr) == 5:
-                result += arr[1] + " "
-                result += arr[2]
-            elif len(arr) == 7:
-                result += arr[1] + " "
-                result += arr[2] + " "
-                result += arr[3]
+            arrayLen = len(arr)
+            if arrayLen >= 3:
+                maxElement = int((arrayLen - 1) / 2)
+                for i in range(maxElement):
+                    result += arr[i + 1] + " "
+            if result.endswith(" "):
+                result = result[:-1]
         elif(tokenType == "LEFT_PAREN" or tokenType == "RIGHT_PAREN"):
             result = arr[1]
         else:
