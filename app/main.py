@@ -25,18 +25,18 @@ def main():
         for token in scanner.tokens:
             print(token)
 
-        print("EOF  null") # Placeholder, remove this line when implementing the scanner
+        print("EOF  null") #TODO refactor add it to scanner
         sys.exit(scanner.exitCode)
     if command == "evaluate":
         expression = ""
-
         for token in scanner.tokens:
-            expression += interpreter.evaluate(token)
-        
+            expression += interpreter.evaluate(token)  
         interpreted = interpreter.interpret(expression)
 
         print(interpreted) if not interpreted == None else None
         sys.exit(interpreter.exitCode)
+    if command == "parse":
+        print(fileContents)
     else:
         print(f"Unknown command: {command}", file=sys.stderr)
         exit(1)
