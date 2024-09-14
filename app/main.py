@@ -36,7 +36,8 @@ def main():
         print(interpreted) if not interpreted == None else None
         sys.exit(interpreter.exitCode)
     if command == "parse":
-        print(fileContents)
+        for token in scanner.tokens:
+            print(token.split(" ")[2] if token.split(" ")[2] != "null" else token.split(" ")[1])
     else:
         print(f"Unknown command: {command}", file=sys.stderr)
         exit(1)
