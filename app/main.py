@@ -30,13 +30,15 @@ def main():
     if command == "evaluate":
         expression = ""
         for token in scanner.tokens:
-            expression += interpreter.evaluate(token)  
+            expression += interpreter.evaluate(token)  #TODO think about renaming
         interpreted = interpreter.interpret(expression)
 
         print(interpreted) if not interpreted == None else None
         sys.exit(interpreter.exitCode)
     if command == "parse":
         for token in scanner.tokens:
+
+            #TODO stopped here, refactor
             print(token.split(" ")[2] if token.split(" ")[2] != "null" else token.split(" ")[1])
     else:
         print(f"Unknown command: {command}", file=sys.stderr)
