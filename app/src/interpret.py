@@ -44,8 +44,8 @@ class Interpreter:
                     result += arr[i + 1] + " "
             if result.endswith(" "):
                 result = result[:-1]
-        elif(tokenType == "LEFT_PAREN" or tokenType == "RIGHT_PAREN"):
-            result = arr[1]
+        elif tokenType == "LEFT_PAREN":
+            result = arr[1] + "group "
         else:
             result = arr[1]
 
