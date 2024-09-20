@@ -2,6 +2,7 @@ import sys
 
 from app.src import scan
 from app.src import interpret
+from app.src import parse
 
 def main():
     print("Logs from your program will appear here!", file=sys.stderr)
@@ -36,8 +37,8 @@ def main():
         print(interpreted) if not interpreted == None else None
         sys.exit(interpreter.exitCode)
     if command == "parse":
-        for token in scanner.tokens:
-            print(interpreter.parse(token), end="")
+        parser = parse.Parser(scanner.tokens)
+        parser.parse()
     else:
         print(f"Unknown command: {command}", file=sys.stderr)
         exit(1)
