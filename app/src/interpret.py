@@ -29,30 +29,6 @@ class Interpreter:
 
         return result
     
-    def parse(self, token):
-        arr = token.split(" ")
-        tokenType = arr[0]
-        result = ""
-
-        if(tokenType == 'NUMBER'):
-            result = arr[2]
-        elif(tokenType == 'STRING'):
-            arrayLen = len(arr)
-            if arrayLen >= 3:
-                maxElement = int((arrayLen - 1) / 2)
-                for i in range(maxElement):
-                    result += arr[i + 1] + " "
-            if result.endswith(" "):
-                result = result[:-1]
-        elif tokenType == "LEFT_PAREN":
-            result = arr[1] + "group "
-        else:
-            result = arr[1]
-
-        result = result.replace('"', '')
-
-        return result
-
     def interpret(self, expression):
         if '!nil' in expression:
             return 'true'
