@@ -31,7 +31,7 @@ def main():
     if command == "evaluate":
         expression = ""
         for token in scanner.tokens:
-            expression += interpreter.evaluate(token)  #TODO think about renaming
+            expression += interpreter.evaluate(token) 
         interpreted = interpreter.interpret(expression)
 
         print(interpreted) if not interpreted == None else None

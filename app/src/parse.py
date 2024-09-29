@@ -7,6 +7,8 @@ class Parser:
             if type != "RIGHT_PAREN":
                 self.tokens.append(token)
 
+        
+        print(self.tokens)
         self.currentPos = 0
     
     def pop(self):
