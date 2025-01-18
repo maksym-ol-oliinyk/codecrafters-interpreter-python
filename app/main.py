@@ -34,7 +34,7 @@ def main():
             expression += interpreter.evaluate(token) 
         interpreted = interpreter.interpret(expression)
 
-        print(interpreted) if not interpreted == None else None
+        print(interpreted) if not interpreted == None else "empty"
         sys.exit(interpreter.exitCode)
     if command == "parse":
         parser = parse.Parser(scanner.tokens)
